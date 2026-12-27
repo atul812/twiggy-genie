@@ -11,6 +11,7 @@ export type Profile = {
   favourites: string[];
 };
 export type Dish = {
+  cuisine: string;
   id: string;
   name: string;
   restaurant_id: string;
@@ -26,6 +27,7 @@ export type Dish = {
   allergens: string[];
 };
 export type Restaurant = {
+  price: number;
   id: string;
   name: string;
   cuisine: string;
@@ -64,6 +66,7 @@ export type Message = {
   cards?: Dish[];
   mode?: string;
   trace?: {
+    ok?: boolean;
     name: string;
     ms: number;
     result: string;

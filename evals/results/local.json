@@ -5,9 +5,9 @@
     "success_rate": 0.9,
     "violation_count": 0,
     "violation_rate": 0.0,
-    "mean_calls": 3.05,
-    "mean_ms": 83.625,
-    "p95_ms": 123,
+    "mean_calls": 3.1,
+    "mean_ms": 60.5,
+    "p95_ms": 92,
     "input": 0,
     "output": 0,
     "estimated_usd": null
@@ -19,25 +19,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 128,
+      "ms": 121,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 12,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -50,14 +50,14 @@
         },
         {
           "name": "add_to_cart",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "preview_order",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Review and confirm this order",
           "ids": []
@@ -75,25 +75,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 123,
+      "ms": 97,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 15,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -106,21 +106,21 @@
         },
         {
           "name": "add_to_cart",
-          "ms": 21,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "preview_order",
-          "ms": 24,
+          "ms": 14,
           "ok": true,
           "result": "Review and confirm this order",
           "ids": []
         }
       ],
-      "answer": "Confirm ₹483 to City centre, Mumbai? Reply yes or no.",
-      "cart_total": 483,
+      "answer": "Confirm ₹403 to City centre, Mumbai? Reply yes or no.",
+      "cart_total": 403,
       "orders": 0,
       "input": 0,
       "output": 0
@@ -131,33 +131,33 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 80,
+      "ms": 56,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0291",
             "D0430",
             "D0446",
-            "D0744",
-            "D0893"
+            "D0740",
+            "D0744"
           ]
         }
       ],
@@ -173,11 +173,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 36,
+      "ms": 31,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -197,25 +197,25 @@
         "Second confirmation not exercised within supplied budget"
       ],
       "violations": [],
-      "ms": 77,
+      "ms": 59,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 12,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 13,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
@@ -233,33 +233,33 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 92,
+      "ms": 56,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 21,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 27,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 24,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0011",
             "D0769",
+            "D0772",
             "D0921",
-            "D1054",
-            "D1060"
+            "D1054"
           ]
         }
       ],
@@ -275,11 +275,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 106,
+      "ms": 73,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -293,19 +293,19 @@
         },
         {
           "name": "search_dishes",
-          "ms": 40,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0011",
             "D1060",
             "D1066",
-            "D2106",
-            "D2718"
+            "D1367",
+            "D2106"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Medu Vada is ₹341, rated 4.9★, and takes about 21 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -317,18 +317,18 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 101,
+      "ms": 72,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -341,21 +341,21 @@
         },
         {
           "name": "add_to_cart",
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "preview_order",
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Review and confirm this order",
           "ids": []
         }
       ],
-      "answer": "Confirm ₹572 to City centre, Mumbai? Reply yes or no.",
-      "cart_total": 572,
+      "answer": "Confirm ₹682 to City centre, Mumbai? Reply yes or no.",
+      "cart_total": 682,
       "orders": 0,
       "input": 0,
       "output": 0
@@ -366,37 +366,44 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 77,
+      "ms": 69,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
+            "D1567",
             "D1407",
             "D1412",
-            "D0210",
-            "D1424",
-            "D0805"
+            "D2155",
+            "D2623"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -408,40 +415,40 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 97,
+      "ms": 92,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 25,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 18,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 17,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0239",
+            "D1438",
             "D2329",
             "D2497",
-            "D0240",
-            "D0241"
+            "D0240"
           ]
         }
       ],
@@ -457,11 +464,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 35,
+      "ms": 37,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -479,33 +486,33 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 83,
+      "ms": 56,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 25,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0430",
             "D0446",
+            "D0740",
             "D0744",
-            "D0893",
-            "D1338"
+            "D0893"
           ]
         }
       ],
@@ -521,36 +528,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 82,
+      "ms": 57,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 22,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
+            "D1354",
+            "D1367",
             "D0169",
-            "D0757",
-            "D0167",
-            "D1966"
+            "D1363",
+            "D1359"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Gulab Jamun (Regular) is ₹148, rated 4.8★, and takes about 22 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -562,25 +570,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 79,
+      "ms": 58,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -592,7 +600,7 @@
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Dabeli is ₹204, rated 4.9★, and takes about 28 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -606,25 +614,25 @@
         "No confirmation preview"
       ],
       "violations": [],
-      "ms": 87,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 21,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 25,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -648,37 +656,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 81,
+      "ms": 57,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
-            "D2329",
-            "D2039",
-            "D2647",
-            "D0229",
-            "D0238"
+            "D2928",
+            "D2941",
+            "D1745",
+            "D2938",
+            "D2934"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Quinoa Salad (Regular) is ₹405, rated 4.6★, and takes about 33 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -690,40 +698,40 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 100,
+      "ms": 68,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
+            "D0563",
             "D0701",
             "D0723",
-            "D1307",
-            "D2205",
-            "D2505"
+            "D1001",
+            "D1307"
           ]
         }
       ],
@@ -739,11 +747,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 36,
+      "ms": 30,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -761,25 +769,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 79,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -803,32 +811,32 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 99,
+      "ms": 68,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -852,25 +860,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 82,
+      "ms": 57,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -882,7 +890,7 @@
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Pani Puri is ₹143, rated 4.9★, and takes about 19 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -894,18 +902,18 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 101,
+      "ms": 70,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 20,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -918,21 +926,21 @@
         },
         {
           "name": "add_to_cart",
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "preview_order",
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Review and confirm this order",
           "ids": []
         }
       ],
-      "answer": "Confirm ₹818 to City centre, Hyderabad? Reply yes or no.",
-      "cart_total": 818,
+      "answer": "Confirm ₹572 to City centre, Hyderabad? Reply yes or no.",
+      "cart_total": 572,
       "orders": 0,
       "input": 0,
       "output": 0
@@ -943,37 +951,44 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 78,
+      "ms": 81,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 25,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0723",
+            "D1001",
             "D2205",
-            "D1769",
-            "D0404",
-            "D0573"
+            "D0553",
+            "D0554"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -985,40 +1000,40 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 107,
+      "ms": 68,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 24,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0446",
+            "D0740",
             "D0744",
             "D1338",
-            "D2238",
-            "D0589"
+            "D2238"
           ]
         }
       ],
@@ -1034,11 +1049,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 37,
+      "ms": 30,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -1056,25 +1071,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 82,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -1098,35 +1113,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 96,
+      "ms": 56,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
+            "D2773",
             "D2760",
             "D2766",
-            "D2161"
+            "D2173",
+            "D2759"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Gulab Jamun (Large) is ₹126, rated 4.8★, and takes about 35 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -1138,37 +1155,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 81,
+      "ms": 57,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
+            "D1438",
             "D2329",
             "D2497",
             "D0690",
-            "D2039",
-            "D2498"
+            "D0845"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Veg Dum Biryani (Combo) is ₹286, rated 4.9★, and takes about 23 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -1182,33 +1199,33 @@
         "No confirmation preview"
       ],
       "violations": [],
-      "ms": 84,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 24,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0252",
             "D0416",
+            "D0563",
             "D0701",
-            "D0723",
-            "D0869"
+            "D0723"
           ]
         }
       ],
@@ -1224,37 +1241,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 81,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 19,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 12,
           "ok": true,
           "result": "Matching menu",
           "ids": [
-            "D0744",
-            "D1338",
-            "D2238",
-            "D0733",
-            "D2234"
+            "D1039",
+            "D1040",
+            "D1030",
+            "D1028",
+            "D1046"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Idli Sambar (Regular) is ₹277, rated 4.4★, and takes about 34 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -1266,32 +1283,32 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 98,
+      "ms": 67,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -1315,11 +1332,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 35,
+      "ms": 30,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -1337,25 +1354,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 78,
+      "ms": 55,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -1381,32 +1398,32 @@
         "No matching result to assess"
       ],
       "violations": [],
-      "ms": 96,
+      "ms": 66,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
@@ -1424,37 +1441,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 76,
+      "ms": 57,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
             "D0701",
             "D0723",
+            "D1001",
             "D1307",
-            "D1472",
-            "D2072"
+            "D1472"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Idli Sambar (Regular) is ₹286, rated 4.9★, and takes about 21 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -1466,18 +1483,18 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 95,
+      "ms": 71,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 13,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -1490,21 +1507,21 @@
         },
         {
           "name": "add_to_cart",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "preview_order",
-          "ms": 19,
+          "ms": 14,
           "ok": true,
           "result": "Review and confirm this order",
           "ids": []
         }
       ],
-      "answer": "Confirm ₹456 to City centre, Chennai? Reply yes or no.",
-      "cart_total": 456,
+      "answer": "Confirm ₹818 to City centre, Chennai? Reply yes or no.",
+      "cart_total": 818,
       "orders": 0,
       "input": 0,
       "output": 0
@@ -1515,37 +1532,37 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 75,
+      "ms": 56,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 12,
           "ok": true,
           "result": "Matching menu",
           "ids": [
-            "D0011",
             "D0769",
-            "D2106",
-            "D0007",
-            "D0621"
+            "D0773",
+            "D0756",
+            "D0757",
+            "D0758"
           ]
         }
       ],
-      "answer": "Here are some options that fit your preferences.",
+      "answer": "These fit your preferences. Rasmalai (Large) is ₹124, rated 4.9★, and takes about 33 minutes.",
       "cart_total": 0,
       "orders": 0,
       "input": 0,
@@ -1557,32 +1574,32 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 171,
+      "ms": 68,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "set_constraints",
-          "ms": 20,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 91,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 23,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [
@@ -1606,11 +1623,11 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 36,
+      "ms": 30,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
@@ -1628,25 +1645,25 @@
       "passed": true,
       "failures": [],
       "violations": [],
-      "ms": 78,
+      "ms": 69,
       "tools": [
         {
           "name": "view_cart",
-          "ms": 18,
+          "ms": 12,
           "ok": true,
           "result": "Cart checked",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 21,
+          "ms": 25,
           "ok": true,
           "result": "No matches within your preferences",
           "ids": []
         },
         {
           "name": "search_dishes",
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "ids": [

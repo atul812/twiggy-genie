@@ -4,6 +4,8 @@ from ..schemas.profile import CITIES
 
 async def catalog(db,p,*,city=None,restaurant_id=None,dish_ids=None):
     restaurants={r["id"]:json.loads(r["data"]) for r in await db.run("SELECT * FROM restaurants")}
+    for restaurant in restaurants.values():
+        restaurant.pop("description", None)  # Also protect previously imported catalogues.
     times={k:travel(r,p) for k,r in restaurants.items()}
     dishes={}
     # Parameterize all IDs. Only load relevant rows over the Neon connection.
@@ -43,7 +45,7 @@ def search(restaurants,dishes,p,a,mode):
         if not validate_delivery_eta(d["eta_minutes"],p.get("max_eta_minutes")): continue
         if not all(validate_budget(d["price"],b) for b in (p["budget"],a["max_price"])): continue
         if a["spice_level"] and a["spice_level"]!=d["spice_level"]: continue
-        if not a["min_spice"]<=d["spice_level"]<=a["max_spice"]: continue
+        if not (a.get("min_spice",0) or 0)<=d["spice_level"]<=(a.get("max_spice",5) if a.get("max_spice") is not None else 5): continue
         if (r if mode=="search_restaurants" else d)["rating"]<a["min_rating"]: continue
         groups.setdefault(r["id"],[]).append(d)
     key=a["sort"]

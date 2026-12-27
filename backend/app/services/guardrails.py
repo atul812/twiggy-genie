@@ -33,6 +33,12 @@ def tighten(current,extra):
         if extra.get(key) is not None:
             result[key]=min(current.get(key) or extra[key],extra[key])
     result["allergens"]=normalize(current.get("allergens",[])+extra.get("exclude_allergens",[]))
+    if extra.get("min_spice") is not None or extra.get("max_spice") is not None:
+        result["min_spice"]=extra.get("min_spice",0) or 0
+        result["max_spice"]=extra.get("max_spice") if extra.get("max_spice") is not None else 5
+    else:
+        result["min_spice"]=current.get("min_spice",0) or 0
+        result["max_spice"]=current.get("max_spice") if current.get("max_spice") is not None else 5
     diets=[current.get("diet","nonveg"),extra.get("diet") or "nonveg"]
     if extra.get("veg_only"): diets.append("veg")
     if extra.get("jain_friendly"): diets.append("jain")
@@ -52,6 +58,7 @@ def validate_cart(items,p):
         require(validate_allergens(d,p["allergens"]),"Allergen conflict")
         require(validate_diet(d,p["diet"]),"Diet conflict")
         require(validate_delivery_eta(d["eta_minutes"],p.get("max_eta_minutes")),"Exceeds delivery time")
+        require((p.get("min_spice",0) or 0)<=d["spice_level"]<=(p.get("max_spice",5) if p.get("max_spice") is not None else 5),"Spice level conflict")
 
 def validate_confirmation(row,summary):
     require(row and not row["used"] and row["expires"]>int(time.time()),"Invalid, used or expired confirmation")

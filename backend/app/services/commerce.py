@@ -47,7 +47,7 @@ async def dispatch(db,uid,name,a):
         return search(restaurants,dishes,p,a,name)
     counts={r["dish"]:r["quantity"] for r in await db.run("SELECT * FROM cart_items WHERE uid=:u ORDER BY dish",u=uid)}
     original=counts.copy()
-    if name in ("set_constraints","add_to_cart","preview_order") and any(a.get(k) for k in ("diet","exclude_allergens","budget","max_eta_minutes")):
+    if name in ("set_constraints","add_to_cart","preview_order") and any(a.get(k) is not None and a.get(k) != [] for k in ("diet","exclude_allergens","budget","max_eta_minutes","min_spice","max_spice")):
         rules=tighten(rules,a)
     if name=="reorder":
         require(not counts,"Clear your cart before reordering")

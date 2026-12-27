@@ -13,6 +13,8 @@ def limits(text):
     if match: data["budget"]=int(match[1] or match[2])
     match=re.search(r"(\d+)\s*min",text)
     if match: data["max_eta_minutes"]=int(match[1])
+    if re.search(r"\b(?:spicy|teekha|teekhi|tikha)\b",text): data["min_spice"]=4
+    if "less spicy" in text or "mild" in text: data.update(min_spice=1,max_spice=2)
     allergies=[]
     for m in re.finditer(r"\b(tree[ _-]?nuts?|peanuts?|groundnuts?|milk|dairy|soy[a]?|gluten|eggs?|shellfish|nuts?|wheat|cashews?|almonds?|prawns?|crab)\b",text):
         if re.search(r"(?:allerg\w*|avoid|without|exclude|no|free of|mat|nahi|bina)\b.{0,36}$",text[:m.start()]) or re.match(r"[- ]?(?:free|allergy|nahi)",text[m.end():]):
@@ -21,6 +23,9 @@ def limits(text):
     return data
 
 def action(t):
+    t=t.lower()
+    if re.search(r"\b(?:make it|remove that|delete that|drop that|isko\s+(?:do|2|ek|1)\s+kar\s+do)\b", t):
+        return "edit"
     if re.search(r"\b(?:do not|don't|never|dont|no need to)\s+(?:order|add|buy|place|remove|clear|cancel)",t):
         return "browse"
     if re.search(r"\b(?:show|find|suggest|browse|list|recommend|dikhao|options|looking|search)\b",t) and not re.match(r"(?:please )?(order|add|get me)\b",t):
@@ -38,9 +43,33 @@ def filters(t):
     if "light" in t and "query" not in args: args["query"]="healthy"
     if re.search(r"\b(?:spicy|teekha|teekhi|tikha)\b",t): args["min_spice"]=4
     if "less spicy" in t or "mild" in t: args.update(min_spice=1,max_spice=2)
-    if "cheap" in t: args["sort"]="price"
+    if "cheap" in t or "sasta" in t or "cheaper" in t: args["sort"]="price"
     if "fast" in t or "quick" in t: args["sort"]="eta_minutes"
-    restaurant=re.search(r"\bfrom (.+?)(?:,|$)",t)
+    restaurant=re.search(r"\b(?:from|at)\s+(.+?)(?:,|$)",t)
     if restaurant: args["restaurant_name"]=restaurant[1]
+    change=re.search(r"\b(?:change|switch)\s+(?:the\s+)?(?:restaurant\s+)?to\s+(.+)$",t)
+    if change: args["restaurant_name"]=change[1].strip()
     return args
 
+
+
+QUANTITY_WORDS = {word: n for n, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split(), 1
+)}
+QUANTITY_WORDS.update({"ek": 1, "do": 2, "teen": 3})
+COUNTED_ORDER = re.compile(r"\b(?:order|add|get me)\s+(\d+|" + "|".join(QUANTITY_WORDS) + r")\b")
+
+
+def order_quantity(text):
+    match = COUNTED_ORDER.search(text)
+    if not match:
+        return None
+    value = match[1]
+    return int(value) if value.isdecimal() else QUANTITY_WORDS[value]
+
+
+def quantity_value(text):
+    match = re.search(r"\b(\d+|" + "|".join(QUANTITY_WORDS) + r")\b", text)
+    if not match: return None
+    value = match[1]
+    return int(value) if value.isdecimal() else QUANTITY_WORDS[value]

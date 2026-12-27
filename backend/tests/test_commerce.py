@@ -190,3 +190,18 @@ async def test_email_change(client):
     await client.post("/api/logout")
     assert (await client.post("/api/login",json=c)).status_code==401
     assert (await client.post("/api/login",json=new)).status_code==200
+
+async def test_discover_filtered_menu(client):
+    call = await account(client, city="Bengaluru", diet="veg")
+    rows = (await call("search_restaurants", limit=20))["restaurants"]
+    dish = rows[0]["matches"][0]
+    rid = dish["restaurant_id"]
+    query = dish["name"]
+    results = await call("search_restaurants", query=query, limit=20)
+    assert rid in {row["id"] for row in results["restaurants"]}
+    menu = await call("get_menu", restaurant_id=rid, query=query)
+    full = await call("get_menu", restaurant_id=rid)
+    assert dish["id"] in {d["id"] for d in menu["dishes"]}
+    assert all(d["name"] == query for d in menu["dishes"])
+    assert len(full["dishes"]) > len(menu["dishes"])
+    assert all(d["veg_type"] == "veg" for d in full["dishes"])

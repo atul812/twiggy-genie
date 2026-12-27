@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import {UserRound,MapPin,Leaf,Check,Settings2} from 'lucide-react'
 import type { Profile } from '../types';
 import { Button } from '../components/ui/button';
 import { api } from '../services/api';
@@ -42,15 +43,17 @@ export function Account({
       wait(false);
     }
   }
-  return <form className="account" onSubmit={submit}>
+  return <form className={p?"account prefs":"account auth"} onSubmit={submit}>
     {!p ? <>
+      <div className="brand"><img src="/mark.svg" alt=""/><strong>Twiggy <span>Genie</span></strong></div>
       <img width="92" src="/genie.svg" alt="" />
       <h1>
-        {signup ? 'Create an account' : 'Welcome to Twiggy Genie'}
+        {signup ? 'Create an account' : 'Welcome back'}
       </h1>
+      <p>{signup?'Save your tastes, favourite dishes and orders.':'Sign in to your chats, favourites and orders.'}</p>
       {signup && <label>Name<input name="name" required /></label>}
-      <label>Email<input type="email" name="email" required /></label>
-      <label>Password<input type="password" minLength={8} name="password" required /></label>
+      <label>Email<input type="email" name="email" autoComplete="email" required /></label>
+      <label>Password<input type="password" autoComplete={signup?"new-password":"current-password"} minLength={8} name="password" required /></label>
       <Button disabled={busy}>
         {signup ? 'Sign up' : 'Sign in'}
       </Button>
@@ -59,8 +62,9 @@ export function Account({
         {signup ? 'Already registered? Sign in' : 'Create an account'}
       </button>
     </> : <>
-      <h1>Preferences</h1>
-      <p>{demo ? 'Demo session' : p.email} · Simulated deliveries only</p>
+      <div className="pageTitle"><h1>{location.hash==='#onboard'?'Make Genie yours':'Preferences'}</h1>
+        <p>Choose where you order and what works for you.</p></div>
+      <section><h2><UserRound/>Your profile</h2>
       <label>Name<input required value={form.name} onChange={e => set({
           ...form,
           name: e.target.value
@@ -73,6 +77,8 @@ export function Account({
           onChange={e => setPassword(e.target.value)} />
         <p>Changing email signs out other sessions and revokes your MCP tokens.</p>
       </label>}
+      </section>
+      <section><h2><MapPin/>Delivery</h2>
       <label>City<select value={form.city} onChange={e => set({
           ...form,
           city: e.target.value,
@@ -88,6 +94,7 @@ export function Account({
           ...form,
           address: e.target.value
         })} /></label>
+      <details><summary>Delivery coordinates</summary><p>Used to estimate travel time. Leave both blank for the city centre.</p>
       <div className="flex gap-3">
         {(['lat', 'lng'] as const).map(k => <label key={k}>
           {k === 'lat' ? 'Latitude' : 'Longitude'}
@@ -97,29 +104,32 @@ export function Account({
           })} />
         </label>)}
       </div>
+      </details></section>
+      <section><h2><Leaf/>Food preferences</h2>
       <label>Default budget (₹)<input type="number" min="1" placeholder="No limit" value={form.budget ?? ''} onChange={e => set({
           ...form,
           budget: e.target.value ? +e.target.value : null
         })} /></label>
       <b>Diet</b>
       <div className="chips">
-        {['veg', 'jain', 'eggetarian', 'nonveg'].map(v => <button type="button" key={v} className={form.diet === v ? 'active' : ''} onClick={() => set({
+        {['veg', 'jain', 'eggetarian', 'nonveg'].map(v => <button type="button" aria-pressed={form.diet===v} key={v} className={form.diet === v ? 'active' : ''} onClick={() => set({
           ...form,
           diet: v
         })}>
-          {v === 'nonveg' ? 'All foods' : v}
+          {form.diet===v&&<Check/>}{v === 'nonveg' ? 'All foods' : v}
         </button>)}
       </div>
       <b>Exclude allergens</b>
       <div className="chips">
-        {['peanut', 'tree_nut', 'gluten', 'egg', 'soy', 'shellfish', 'dairy'].map(v => <button type="button" key={v} className={form.allergens.includes(v) ? 'active' : ''} onClick={() => set({
+        {['peanut', 'tree_nut', 'gluten', 'egg', 'soy', 'shellfish', 'dairy'].map(v => <button type="button" aria-pressed={form.allergens.includes(v)} key={v} className={form.allergens.includes(v) ? 'active' : ''} onClick={() => set({
           ...form,
           allergens: form.allergens.includes(v) ? form.allergens.filter(x => x !== v) : [...form.allergens, v]
         })}>
-          {v.replace('_', ' ')}
+          {form.allergens.includes(v)&&<Check/>}{v.replace('_', ' ')}
         </button>)}
       </div>
-      <Button disabled={busy}>Save preferences</Button>
+      </section>
+      <Button disabled={busy}><Check/>{location.hash==='#onboard'?'Save and start chatting':'Save preferences'}</Button>
       <details>
         <summary>Connect an MCP assistant</summary>
         <p>Bearer tokens last 24 hours. Keep them private.</p>

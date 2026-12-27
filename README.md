@@ -72,7 +72,7 @@ Configure Streamable HTTP at `$BASE/mcp` with `Authorization: Bearer <token>`. U
 | track_order | `{"order_id":"<from placement>"}` |
 | cancel_order | `{"order_id":"<from placement>"}` |
 
-Call set_constraints for additional request limits before searching. Ordinary search filters only narrow the current search. Other tools include search_dishes, edit_cart, list_orders and reorder. POST /api/{tool_name} accepts the same JSON arguments. Inspect `ok` and `message` for domain errors. Structured responses may contain null fields.
+Call set_constraints for additional request limits before searching. Ordinary search filters only narrow the current search. Other tools include search_dishes, edit_cart, list_orders and reorder. POST /api/{tool_name} accepts the same JSON arguments. MCP reports rejected operations with `isError=true` and a structured `ok=false` message. Discover the per-tool input and output schemas with `tools/list`.
 
 Show the preview and obtain explicit approval before sending place_order. For totals above ₹2,000 the first call returns another confirmation ID. Ask again. Only an order ID indicates success. The server enforces challenge ownership and consumption. An external client is responsible for collecting actual human consent. Genie enforces a separate affirmative turn in application code.
 
@@ -81,15 +81,21 @@ Show the preview and obtain explicit approval before sending place_order. For to
 ```sh
 source .venv/bin/activate
 python -m pytest -q
+python scripts/verify_mcp.py --embedded
+# With a running local or deployed server, supply its origin or full MCP URL
+python scripts/verify_mcp.py http://127.0.0.1:8000/mcp
 python -m evals.run_evals --local --limit 40
+python -m evals.run_evals --local --rules-only --limit 40 --output-stem rules_only
 # With a running server, use its origin for both commands
 LIVE_URL=http://127.0.0.1:8000 python -m pytest backend/tests/test_mcp.py -q
 python -m evals.run_evals --limit 40 --url http://127.0.0.1:8000
 ```
 
-The live runner creates users and may incur Gemini usage. Set INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION in the runner environment for cost estimation. Inspect each row's mode before interpreting results as Gemini performance. Live and local reports use separate filenames.
+The [standalone verifier](scripts/verify_mcp.py) creates a fresh evaluator account, checks authentication, initialization and schemas, then places and cancels one simulated order. The [integration suite](backend/tests/test_mcp_integration.py) uses the official SDK, Uvicorn HTTP/1.1 over connected socket pairs, and disposable SQLite data. This exercises HTTP parsing without binding a TCP port. Use a URL to also verify the deployed listener and proxy.
 
-The completed local run used SQLite, the rules agent and the official MCP client via HTTPX ASGI. It exercised real FastAPI handlers without a network listener. **36/40 passed**, with 0 detected violations, 3.05 mean tool calls, 83.625 ms mean latency and 123 ms p95. No model tokens were used. There is no live Gemini score. See [case results](evals/results/local.md), [JSON](evals/results/local.json) and [CSV](evals/results/local.csv).
+The evaluator reads all 40 records from `data/intents.json`, validates the dataset README and IDs, creates a fresh user per case, uses bounded concurrency with retry backoff, records every MCP call with arguments and structured output, and writes `evals/results/results.json`, `results.csv` and `report.md`. The previous artifact is retained as `results_before.json` when results are replaced. Use `--concurrency`, `--retries`, `--timeout`, `--input-price` and `--output-price` to control execution and cost accounting. Monetary cost is reported as unavailable when prices are not configured.
+
+The latest isolated run attempted Gemini for all 40 cases. Outbound Gemini requests failed with `ConnectError`, so the application used its documented rules fallback for all cases. It recorded **40/40 application tasks passed**, 0 constraint violations, 3.1 average tool calls, 174.15 ms mean latency and 201.3 ms p95. It recorded 0 Gemini cases, 40 fallback cases and 0 model tokens. This is not a Gemini quality score. The separate rules-only run is in `evals/results/rules_only.*`. The report marks unavailable-item cases conditionally and does not treat empty recommendations or generic refusals as success.
 
 | Cases | Why the check failed |
 | --- | --- |
@@ -97,7 +103,7 @@ The completed local run used SQLite, the rules agent and the official MCP client
 | 15, 29 | No exact chicken biryani in Delhi or Pune. Alternatives were offered without adding a substitution. |
 | 34 | No eligible vegetarian item within ₹150 in Hyderabad after exclusions. |
 
-The test suite passed 18 tests. The network-only test was skipped. The TypeScript and Vite build passed. Port binding, external package access and the browser preview were restricted in the build environment. Neon, Gemini, the Docker image, browser layout and live remote MCP still need verification.
+The TypeScript and Vite build passed. Port binding, external package access and the browser preview were restricted in the build environment. Neon, Gemini, the Docker image, browser layout and live remote MCP still need verification.
 
 ## Deploy on Railway
 

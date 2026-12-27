@@ -67,7 +67,7 @@ async def chat(turn:Turn,request:Request,uid=Depends(user)):
                     result.update(text=answer,cards=agent.cards,trace=agent.trace,preview=agent.preview,
                                   order=agent.order,usage=agent.usage,mode=agent.mode)
         except Exception as exc:
-            logging.warning("Chat failed (%s)",type(exc).__name__)
+            logging.exception("Chat failed (%s)",type(exc).__name__)
         finally:
             try:
                 async with transaction() as db:
