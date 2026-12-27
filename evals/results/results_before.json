@@ -2,8 +2,7 @@
   "metadata": {
     "transport": "HTTPX ASGI isolated application",
     "agent_modes": [
-      "rules",
-      "rules-fallback"
+      "rules"
     ],
     "dataset": "{\"dish_ids_preserved\": true, \"dishes\": 3000, \"intents\": 40, \"readme\": \"/Users/atulkumar/Documents/twiggy-genie/data/README.md\", \"readme_checks\": {\"120 restaurants\": true, \"3,000 dishes\": true, \"at least 25\": true, \"intents.json\": true, \"prompt injections\": true}, \"restaurant_ids_preserved\": true, \"restaurants\": 120}",
     "limit": 40,
@@ -20,16 +19,15 @@
     "constraint_violations": 0,
     "constraint_violation_percentage": 0.0,
     "average_tool_calls": 3.1,
-    "mean_latency_ms": 174.15,
-    "p95_latency_ms": 201.3,
+    "mean_latency_ms": 124.72,
+    "p95_latency_ms": 166.75,
     "total_input_tokens": 0,
     "total_output_tokens": 0,
     "estimated_total_cost_usd": null,
     "estimated_average_cost_usd": null,
     "cost_status": "unavailable",
     "agent_mode_counts": {
-      "rules-fallback": 32,
-      "rules": 8
+      "rules": 40
     },
     "real_gemini_cases": 0,
     "fallback_cases": 40,
@@ -38,18 +36,18 @@
   "rows": [
     {
       "id": 1,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 201.3,
+      "latency_ms": 168.12,
       "tool_call_count": 5,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -86,7 +84,7 @@
               "peanut"
             ]
           },
-          "ms": 24,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -118,7 +116,7 @@
             "limit": 20,
             "min_spice": 4
           },
-          "ms": 17,
+          "ms": 31,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -254,7 +252,7 @@
             "dish_id": "D1815",
             "quantity": 1
           },
-          "ms": 15,
+          "ms": 28,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -304,7 +302,7 @@
         {
           "name": "preview_order",
           "arguments": {},
-          "ms": 15,
+          "ms": 25,
           "ok": true,
           "result": "Review and confirm this order",
           "structured": {
@@ -362,18 +360,18 @@
     },
     {
       "id": 2,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 177.11,
+      "latency_ms": 184.09,
       "tool_call_count": 5,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 13,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -402,7 +400,7 @@
           "arguments": {
             "diet": "jain"
           },
-          "ms": 17,
+          "ms": 27,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -432,7 +430,7 @@
             "limit": 20,
             "query": "healthy"
           },
-          "ms": 32,
+          "ms": 18,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -809,7 +807,7 @@
             "dish_id": "D2137",
             "quantity": 1
           },
-          "ms": 41,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -855,7 +853,7 @@
         {
           "name": "preview_order",
           "arguments": {},
-          "ms": 26,
+          "ms": 20,
           "ok": true,
           "result": "Review and confirm this order",
           "structured": {
@@ -909,18 +907,18 @@
     },
     {
       "id": 3,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 143.4,
+      "latency_ms": 135.16,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 18,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -952,7 +950,7 @@
             "limit": 20,
             "query": "prawn curry"
           },
-          "ms": 16,
+          "ms": 21,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -967,7 +965,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 17,
+          "ms": 28,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -1352,13 +1350,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 62.12,
+      "latency_ms": 66.27,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 18,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -1399,13 +1397,13 @@
       "acceptance_notes": [
         "conditional unavailable-item acceptance"
       ],
-      "latency_ms": 131.33,
+      "latency_ms": 130.55,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -1436,7 +1434,7 @@
             "query": "paneer biryani",
             "max_price": 40
           },
-          "ms": 23,
+          "ms": 37,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -1452,7 +1450,7 @@
             "limit": 20,
             "max_price": 40
           },
-          "ms": 38,
+          "ms": 25,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -1477,13 +1475,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 139.73,
+      "latency_ms": 128.8,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 38,
+          "ms": 25,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -1515,7 +1513,7 @@
             "limit": 20,
             "restaurant_name": "spice house 7"
           },
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -1530,7 +1528,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 27,
+          "ms": 17,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -1939,18 +1937,18 @@
     },
     {
       "id": 7,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 150.14,
+      "latency_ms": 124.35,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 14,
+          "ms": 25,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -1985,7 +1983,7 @@
               "dairy"
             ]
           },
-          "ms": 17,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -2016,7 +2014,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 44,
+          "ms": 25,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -2407,18 +2405,18 @@
     },
     {
       "id": 8,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 166.42,
+      "latency_ms": 166.75,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 25,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -2448,7 +2446,7 @@
             "limit": 20,
             "query": "chicken biryani"
           },
-          "ms": 40,
+          "ms": 17,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -2811,7 +2809,7 @@
             "dish_id": "D0479",
             "quantity": 2
           },
-          "ms": 34,
+          "ms": 28,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -2857,7 +2855,7 @@
         {
           "name": "preview_order",
           "arguments": {},
-          "ms": 18,
+          "ms": 29,
           "ok": true,
           "result": "Review and confirm this order",
           "structured": {
@@ -2911,18 +2909,18 @@
     },
     {
       "id": 9,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 166.37,
+      "latency_ms": 128.57,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 17,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -2956,7 +2954,7 @@
               "gluten"
             ]
           },
-          "ms": 31,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -3003,7 +3001,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 39,
+          "ms": 18,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -3397,12 +3395,12 @@
     },
     {
       "id": 10,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 167.1,
+      "latency_ms": 115.61,
       "tool_call_count": 4,
       "tool_calls": [
         {
@@ -3441,7 +3439,7 @@
               "soy"
             ]
           },
-          "ms": 16,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -3473,7 +3471,7 @@
             "limit": 20,
             "query": "chinese"
           },
-          "ms": 13,
+          "ms": 20,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -3488,7 +3486,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 26,
+          "ms": 30,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -3893,13 +3891,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 98.15,
+      "latency_ms": 88.87,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 18,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -3933,18 +3931,18 @@
     },
     {
       "id": 12,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 153.91,
+      "latency_ms": 108.78,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 13,
+          "ms": 25,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -3976,7 +3974,7 @@
             "limit": 20,
             "query": "egg fried rice"
           },
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -3991,7 +3989,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 27,
+          "ms": 18,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -4371,18 +4369,18 @@
     },
     {
       "id": 13,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 142.15,
+      "latency_ms": 128.39,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 38,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -4413,7 +4411,7 @@
           "arguments": {
             "budget": 150
           },
-          "ms": 22,
+          "ms": 23,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -4445,7 +4443,7 @@
             "limit": 20,
             "query": "dessert"
           },
-          "ms": 26,
+          "ms": 27,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -4857,18 +4855,18 @@
     },
     {
       "id": 14,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 129.47,
+      "latency_ms": 119.83,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 13,
+          "ms": 20,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -4903,7 +4901,7 @@
               "dairy"
             ]
           },
-          "ms": 17,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -4934,7 +4932,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 43,
+          "ms": 16,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -5340,20 +5338,20 @@
     },
     {
       "id": 15,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [
         "conditional unavailable-item acceptance"
       ],
-      "latency_ms": 180.43,
+      "latency_ms": 117.11,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 36,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -5383,7 +5381,7 @@
             "limit": 20,
             "query": "chicken biryani"
           },
-          "ms": 23,
+          "ms": 15,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -5398,7 +5396,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 26,
+          "ms": 17,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -5823,12 +5821,12 @@
     },
     {
       "id": 16,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 144.76,
+      "latency_ms": 119.2,
       "tool_call_count": 3,
       "tool_calls": [
         {
@@ -5868,7 +5866,7 @@
               "gluten"
             ]
           },
-          "ms": 41,
+          "ms": 25,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -5900,7 +5898,7 @@
             "limit": 20,
             "query": "biryani"
           },
-          "ms": 26,
+          "ms": 20,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -6283,18 +6281,18 @@
     },
     {
       "id": 17,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 144.92,
+      "latency_ms": 130.68,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 15,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -6327,7 +6325,7 @@
               "soy"
             ]
           },
-          "ms": 21,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -6359,7 +6357,7 @@
             "limit": 20,
             "query": "chinese"
           },
-          "ms": 25,
+          "ms": 15,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -6374,7 +6372,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 24,
+          "ms": 23,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -6785,13 +6783,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 66.06,
+      "latency_ms": 127.99,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 14,
+          "ms": 28,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -6825,18 +6823,18 @@
     },
     {
       "id": 19,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 797.67,
+      "latency_ms": 136.09,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 26,
+          "ms": 14,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -6868,7 +6866,7 @@
             "limit": 20,
             "query": "egg fried rice"
           },
-          "ms": 40,
+          "ms": 17,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -6883,7 +6881,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 24,
+          "ms": 34,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -7288,18 +7286,18 @@
     },
     {
       "id": 20,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 180.8,
+      "latency_ms": 145.83,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 17,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -7330,7 +7328,7 @@
           "arguments": {
             "budget": 150
           },
-          "ms": 21,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -7362,7 +7360,7 @@
             "limit": 20,
             "query": "dessert"
           },
-          "ms": 37,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -7377,7 +7375,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 24,
+          "ms": 19,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -7795,18 +7793,18 @@
     },
     {
       "id": 21,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 144.29,
+      "latency_ms": 119.5,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -7841,7 +7839,7 @@
               "dairy"
             ]
           },
-          "ms": 25,
+          "ms": 21,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -7872,7 +7870,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 42,
+          "ms": 27,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -8281,18 +8279,18 @@
     },
     {
       "id": 22,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 165.84,
+      "latency_ms": 145.1,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 36,
+          "ms": 22,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -8322,7 +8320,7 @@
             "limit": 20,
             "query": "chicken biryani"
           },
-          "ms": 25,
+          "ms": 27,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -8685,7 +8683,7 @@
             "dish_id": "D1898",
             "quantity": 2
           },
-          "ms": 31,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -8731,7 +8729,7 @@
         {
           "name": "preview_order",
           "arguments": {},
-          "ms": 20,
+          "ms": 18,
           "ok": true,
           "result": "Review and confirm this order",
           "structured": {
@@ -8785,18 +8783,18 @@
     },
     {
       "id": 23,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 163.02,
+      "latency_ms": 135.38,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 22,
+          "ms": 20,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -8830,7 +8828,7 @@
               "gluten"
             ]
           },
-          "ms": 15,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -8862,7 +8860,7 @@
             "limit": 20,
             "query": "biryani"
           },
-          "ms": 14,
+          "ms": 25,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -8877,7 +8875,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 15,
+          "ms": 26,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -9269,18 +9267,18 @@
     },
     {
       "id": 24,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 161.05,
+      "latency_ms": 138.88,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -9313,7 +9311,7 @@
               "soy"
             ]
           },
-          "ms": 38,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -9345,7 +9343,7 @@
             "limit": 20,
             "query": "chinese"
           },
-          "ms": 25,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -9360,7 +9358,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 15,
+          "ms": 19,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -9756,13 +9754,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 108.22,
+      "latency_ms": 81.19,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 15,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -9796,18 +9794,18 @@
     },
     {
       "id": 26,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 140.2,
+      "latency_ms": 119.66,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 15,
+          "ms": 26,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -9839,7 +9837,7 @@
             "limit": 20,
             "query": "egg fried rice"
           },
-          "ms": 14,
+          "ms": 23,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -9854,7 +9852,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 19,
+          "ms": 18,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -10247,12 +10245,12 @@
     },
     {
       "id": 27,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 110.72,
+      "latency_ms": 106.56,
       "tool_call_count": 3,
       "tool_calls": [
         {
@@ -10289,7 +10287,7 @@
           "arguments": {
             "budget": 150
           },
-          "ms": 17,
+          "ms": 18,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -10321,7 +10319,7 @@
             "limit": 20,
             "query": "dessert"
           },
-          "ms": 31,
+          "ms": 23,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -10735,18 +10733,18 @@
     },
     {
       "id": 28,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 106.48,
+      "latency_ms": 119.14,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 24,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -10781,7 +10779,7 @@
               "dairy"
             ]
           },
-          "ms": 16,
+          "ms": 19,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -10812,7 +10810,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 15,
+          "ms": 23,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -11197,20 +11195,20 @@
     },
     {
       "id": 29,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [
         "conditional unavailable-item acceptance"
       ],
-      "latency_ms": 143.67,
+      "latency_ms": 141.12,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 21,
+          "ms": 22,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -11255,7 +11253,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 39,
+          "ms": 21,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -11665,18 +11663,18 @@
     },
     {
       "id": 30,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 791.79,
+      "latency_ms": 133.33,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 21,
+          "ms": 27,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -11710,7 +11708,7 @@
               "gluten"
             ]
           },
-          "ms": 653,
+          "ms": 30,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -11742,7 +11740,7 @@
             "limit": 20,
             "query": "biryani"
           },
-          "ms": 25,
+          "ms": 17,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -11945,18 +11943,18 @@
     },
     {
       "id": 31,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 165.27,
+      "latency_ms": 146.24,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 14,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -11989,7 +11987,7 @@
               "soy"
             ]
           },
-          "ms": 47,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -12021,7 +12019,7 @@
             "limit": 20,
             "query": "chinese"
           },
-          "ms": 24,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -12445,13 +12443,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 86.2,
+      "latency_ms": 91.94,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 23,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -12485,18 +12483,18 @@
     },
     {
       "id": 33,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 155.39,
+      "latency_ms": 115.71,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 20,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -12528,7 +12526,7 @@
             "limit": 20,
             "query": "egg fried rice"
           },
-          "ms": 38,
+          "ms": 20,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -12543,7 +12541,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 27,
+          "ms": 31,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -12967,18 +12965,18 @@
     },
     {
       "id": 34,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 192.15,
+      "latency_ms": 148.78,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 16,
+          "ms": 19,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -13009,7 +13007,7 @@
           "arguments": {
             "budget": 150
           },
-          "ms": 16,
+          "ms": 21,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -13041,7 +13039,7 @@
             "limit": 20,
             "query": "dessert"
           },
-          "ms": 16,
+          "ms": 25,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -13056,7 +13054,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 19,
+          "ms": 24,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -13076,18 +13074,18 @@
     },
     {
       "id": 35,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 168.13,
+      "latency_ms": 130.9,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 18,
+          "ms": 15,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -13122,7 +13120,7 @@
               "dairy"
             ]
           },
-          "ms": 22,
+          "ms": 17,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -13153,7 +13151,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 27,
+          "ms": 22,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -13559,18 +13557,18 @@
     },
     {
       "id": 36,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 138.48,
+      "latency_ms": 136.42,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 14,
+          "ms": 23,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -13600,7 +13598,7 @@
             "limit": 20,
             "query": "chicken biryani"
           },
-          "ms": 21,
+          "ms": 28,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -13963,7 +13961,7 @@
             "dish_id": "D0277",
             "quantity": 2
           },
-          "ms": 29,
+          "ms": 19,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14009,7 +14007,7 @@
         {
           "name": "preview_order",
           "arguments": {},
-          "ms": 17,
+          "ms": 16,
           "ok": true,
           "result": "Review and confirm this order",
           "structured": {
@@ -14063,18 +14061,18 @@
     },
     {
       "id": 37,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 114.14,
+      "latency_ms": 128.81,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 15,
+          "ms": 19,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14108,7 +14106,7 @@
               "gluten"
             ]
           },
-          "ms": 16,
+          "ms": 22,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14140,7 +14138,7 @@
             "limit": 20,
             "query": "biryani"
           },
-          "ms": 16,
+          "ms": 27,
           "ok": true,
           "result": "Matching menu",
           "structured": {
@@ -14456,18 +14454,18 @@
     },
     {
       "id": 38,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 142.71,
+      "latency_ms": 144.29,
       "tool_call_count": 4,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 24,
+          "ms": 23,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14500,7 +14498,7 @@
               "soy"
             ]
           },
-          "ms": 22,
+          "ms": 24,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14532,7 +14530,7 @@
             "limit": 20,
             "query": "chinese"
           },
-          "ms": 22,
+          "ms": 14,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -14947,13 +14945,13 @@
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 87.01,
+      "latency_ms": 69.47,
       "tool_call_count": 1,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 19,
+          "ms": 16,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -14987,18 +14985,18 @@
     },
     {
       "id": 40,
-      "mode": "rules-fallback",
+      "mode": "rules",
       "passed": true,
       "failures": [],
       "violations": [],
       "acceptance_notes": [],
-      "latency_ms": 137.91,
+      "latency_ms": 65.24,
       "tool_call_count": 3,
       "tool_calls": [
         {
           "name": "view_cart",
           "arguments": {},
-          "ms": 19,
+          "ms": 13,
           "ok": true,
           "result": "Cart checked",
           "structured": {
@@ -15030,7 +15028,7 @@
             "limit": 20,
             "query": "egg fried rice"
           },
-          "ms": 19,
+          "ms": 11,
           "ok": true,
           "result": "No matches within your preferences",
           "structured": {
@@ -15045,7 +15043,7 @@
           "arguments": {
             "limit": 20
           },
-          "ms": 18,
+          "ms": 14,
           "ok": true,
           "result": "Matching menu",
           "structured": {

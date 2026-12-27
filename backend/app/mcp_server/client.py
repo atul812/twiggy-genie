@@ -12,7 +12,7 @@ async def connect(token,transport=None,url=None):
     # or incorrectly suffixed public URL. External MCP remains supported when
     # no in-process transport was supplied.
     if url is None:
-        url = "http://twiggy.internal/mcp" if transport is not None else (
+        url = f"http://127.0.0.1:{settings.port}/mcp" if transport is not None else (
             settings.mcp_server_url or f"http://127.0.0.1:{settings.port}/mcp"
         )
     async with httpx.AsyncClient(headers={"Authorization":"Bearer "+token},transport=transport,timeout=20) as client:
