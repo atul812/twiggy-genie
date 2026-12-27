@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{font-family:Manrope,'Avenir Next',system-ui,sans-serif;color:#1c1917;--orange:#ff5a1f;--ink:#e84a12;--muted:#78716c;--line:#eee7e1;--paper:#fff9f5;font-size:14px;font-weight:500}
+
+*{min-width:0}
+button,summary{cursor:pointer}
+button{transition:color .2s,background .2s,transform .2s}
+button:hover{color:var(--ink)}
+button:active{transform:scale(.98)}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #ff904a;outline-offset:2px}
+svg.lucide{width:1.36em;height:1.36em;flex-shrink:0;stroke-width:1.9}
+
+h1,h2,h3,b,strong{font-weight:800}
+h1{font-size:clamp(26px,2.2vw,36px);letter-spacing:-1.3px;line-height:1.2}
+h2,.meta,.row,.profile,.safe,.chips button,.add,nav button,.recent button,header button,.search,.step,.restaurant,.brand{display:flex;align-items:center;gap:10px}
+h2{font-size:18px;letter-spacing:-.6px}
+h3{font-size:16px;letter-spacing:-.4px}
+p,.meta{color:var(--muted);font-size:13px}
+.meta{gap:6px}
+.row{justify-content:space-between}
+.primary,.outlineBtn{padding:13px 19px;font-size:14px}
+.primary,.send,.stickyCart{color:white;background:var(--orange);box-shadow:0 4px 8px #ef5a171c}
+.primary:hover,.send:hover,.stickyCart:hover{background:var(--ink);color:white}
+.outlineBtn{border:1px solid var(--line)}
+
+.shell{display:grid;height:100dvh;grid-template-columns:clamp(220px,18vw,280px) minmax(0,1fr) clamp(285px,23vw,370px);overflow:hidden}
+
+aside,.center,.scroll,.inner{min-height:0}
+aside,.center{display:flex;flex-direction:column}
+aside{padding:26px 22px;background:white}
+.left{border-right:1px solid var(--line)}
+.brand{letter-spacing:-1.05px;font-size:22px;font-weight:800;gap:4px;margin:0 auto 27px 0;white-space:nowrap}
+.brand span,.sign,.heading button,em{color:var(--ink);font-style:normal}
+.brand img{width:46px;margin-right:2px}
+
+nav{margin:20px 0}
+nav button,.recent button{width:100%;border-radius:12px;padding:13px 10px;gap:13px;font-weight:650;color:#524d48;text-align:left}
+nav button:hover,.recent button:hover,.active{color:var(--ink);background:#fff2e9!important}
+
+.label{text-transform:uppercase;letter-spacing:1.6px;color:#968d86;font-size:10px;padding:23px 10px 12px;border-top:1px solid var(--line);font-weight:800}
+.recent{flex:1;overflow:auto}
+.recent p{margin:4px 10px;line-height:1.7}
+.recent span,.profile div,.dish p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent button{font-size:13px;font-weight:500}
+.profile{border-top:1px solid var(--line);padding-top:19px;text-align:left;font-weight:800}
+.profile b{background:#ffe7d3;border-radius:50%;width:40px;line-height:40px;text-align:center;color:#ce4711;flex:none}
+.profile p{font-weight:500;font-size:12px}
+.profile svg,.restaurant svg{margin-left:auto}
+.sign{font-size:12px;margin-top:14px;font-weight:700}
+
+.center,.login,.loading{background:var(--paper)}
+header{display:flex;align-items:center;gap:15px;padding:20px 5%;font-weight:750}
+header button{gap:6px}
+header .diet{margin-left:auto;border-radius:30px;background:#edfaee;color:#167440;padding:8px 13px;text-transform:capitalize;font-size:12px}
+
+.scroll{overflow:auto;flex:1;overscroll-behavior:contain;scrollbar-width:thin}
+.inner,footer{width:90%;max-width:850px;margin:auto}
+.inner{padding:12px 0 24px}
+.welcome{text-align:center}
+.mascot{width:clamp(90px,13vh,146px);margin:0 auto 12px}
+.welcome p{font-size:16px;font-weight:600}
+.welcome h1{margin:6px 0 23px;font-size:clamp(30px,3.1vw,52px);letter-spacing:-.05em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.add{padding:9px 13px;border-radius:26px;background:white;border:1px solid #ebdfd4;font-size:12px;font-weight:700;gap:6px;box-shadow:0 2px 4px #73340404}
+.chips button:hover{border-color:#ff9158}
+.welcome .chips button:first-child svg{color:var(--orange)}
+.welcome .chips button:nth-child(2) svg{color:#685ac5}
+.welcome .chips button:nth-child(3) svg{color:#15803d}
+
+.heading{margin:clamp(26px,5vh,56px) 0 15px}
+.heading button{display:flex;font-size:13px;font-weight:750;align-items:center}
+
+.gridFood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.dish,.track,.restaurant,.account{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;box-shadow:0 4px 14px #61280006}
+.dish{position:relative;display:flex;flex-direction:column;transition:transform .2s}
+.dish:hover{transform:translateY(-3px)}
+.photo{background-repeat:no-repeat;background-position:center;background-color:#f4e8dd;flex-shrink:0}
+.dish .photo{aspect-ratio:1.46;overflow:hidden}
+.dish section{padding:14px;display:flex;flex:1;flex-direction:column}
+.dish h3{margin:6px 0 2px;line-height:1.28}
+.dish p{font-size:12px;margin-bottom:auto}
+.dish .meta{font-size:11px;font-weight:650;text-transform:capitalize;gap:4px}
+.dish strong{font-size:17px}
+.dish .lucide-flame{color:#f6692b;margin-left:4px}
+.veg{width:12px;height:12px;display:inline-grid;place-items:center;color:#16894a;border:1px solid currentColor;border-radius:2px}
+.veg:before{content:"";border-radius:50%;background:currentColor;width:6px;height:6px}
+.veg.nonveg{color:#bb3325}
+.veg.egg{color:#d18716}
+
+.like,.step button,.send,.loading,.login{display:grid;place-items:center}
+.like{position:absolute;top:10px;right:10px;width:31px;height:31px;border-radius:50%;background:white;font-size:12px}
+.add,.step{color:var(--ink);border:1px solid #ffb794;background:#fff7f2;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:800}
+.add:hover{background:#ffeadf}
+.step{padding:0;gap:2px}
+.step button{width:29px;height:32px}
+
+footer{padding:12px 0 15px}
+footer form,.search{border:1px solid #eadfd6;background:white;display:flex;align-items:center;gap:15px;border-radius:23px;padding:11px 12px 11px 21px;box-shadow:0 5px 23px #66310d0a}
+footer form:focus-within,.search:focus-within{border-color:#ff935c}
+textarea,.search input{outline:none;resize:none;flex:1;font-size:15px}
+footer p{text-align:center;font-size:11px;margin-top:10px}
+.send{width:42px;height:42px;border-radius:15px;font-size:18px}
+
+.right{border-left:1px solid var(--line);padding:30px 24px}
+.right h2 svg{font-size:15px}
+small{font-size:12px;background:#fff1e9;color:var(--ink);padding:3px 8px;border-radius:10px}
+.emptyCart{display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto 0;padding-bottom:14vh}
+.emptyCart h3{margin:16px 0 6px;font-size:17px}
+.emptyCart p{line-height:1.75}
+.cartList{overflow:auto;margin:18px 0}
+.cartItem{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px 0;font-size:13px}
+.cartItem .photo,.restaurant .photo{width:62px;height:62px;border-radius:14px}
+.safe,.error{background:#ecf9ee;color:#15803d;border-radius:10px;padding:10px;font-weight:700;font-size:12px}
+.error{color:#b42f11;background:#ffefe5}
+
+.bubble{margin:16px 0 19px auto;padding:13px 18px;border-radius:20px 20px 3px 20px;background:#ffeadc;width:fit-content;max-width:88%;overflow-wrap:anywhere}
+.reply{margin-bottom:18px;line-height:1.65;overflow-wrap:anywhere}
+.reply .meta{font-weight:750}
+details{font-size:12px;color:var(--muted);margin:6px 0}
+details p{padding:4px 10px}
+.track,.restaurant{width:100%;text-align:left;padding:18px;margin:15px 0;line-height:1.8}
+.restaurant{gap:16px}
+.search{margin:20px 0;border-radius:14px;padding:15px}
+.progress{display:flex;gap:6px;margin:12px 0}
+.progress div{height:6px;border-radius:5px;background:var(--line);flex:1}
+.progress .done{background:#269556}
+
+.account{padding:28px;display:flex;flex-direction:column;gap:15px;margin:auto;width:min(100%,510px)}
+.account label{display:grid;gap:6px;font-weight:700}
+.account input,select{padding:11px;border:1px solid #ddd4ce;border-radius:11px;width:100%;font-weight:500;background:white}
+.login,.loading{min-height:100dvh;padding:15px}
+.toast{position:fixed;z-index:30;bottom:65px;left:50%;transform:translateX(-50%);background:#312822;color:white;padding:13px 24px;border-radius:18px;width:max-content;max-width:90%}
+.skeleton{height:225px;border-radius:17px;background:#f4ebe4}
+.hamb,.mobileCart,.shade{display:none}
+
+@media(max-height:820px){.mascot{width:80px;margin-bottom:3px}
+.heading{margin:22px 0 12px}
+.welcome h1{margin-bottom:16px}
+.inner{padding-top:0}
+.dish section{padding:11px}
+header{padding-block:13px}
+}
+
+@media(max-width:1150px){.shell{grid-template-columns:218px 1fr}
+.right{display:none}
+.mobileCart,.cart .right,.cart .shade{display:flex}
+.cart .right{position:fixed;bottom:0;right:0;width:min(100%,410px);max-height:85dvh;min-height:50dvh;z-index:12;border-radius:25px 25px 0 0}
+.shade{background:#20150855;position:fixed;inset:0;z-index:10}
+.emptyCart{padding:24px 0}
+.stickyCart{margin:0 5% 10px;padding:12px;border-radius:14px;justify-content:space-between}
+.brand{font-size:20px}
+}
+
+@media(max-width:880px){.shell{grid-template-columns:100%}
+.left{display:none}
+.nav .left{display:flex;position:fixed;inset:0 auto 0 0;z-index:11;width:265px}
+.nav .shade,.hamb{display:flex}
+.gridFood{gap:10px}
+}
+
+@media(max-width:620px){.inner,footer{width:92%}
+.welcome h1{font-size:30px}
+.welcome p{font-size:14px}
+.mascot{width:86px}
+.gridFood{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dish section{padding:10px}
+.dish .photo{aspect-ratio:1.35}
+.dish h3{font-size:14px}
+.dish strong{font-size:14px}
+.dish .meta{font-size:10px}
+.dish .row{gap:2px}
+.add{padding:6px 9px}
+.step button{width:24px}
+.chips{gap:6px}
+.chips button{font-size:11px;padding:8px 9px}
+.heading{margin:24px 0 12px}
+.account{padding:20px}
+header{gap:9px;font-size:13px}
+header .diet{padding:7px 9px}
+footer{padding:8px 0}
+footer form{gap:10px;padding:8px 9px 8px 14px}
+textarea{font-size:14px}
+.send{width:36px;height:36px}
+.restaurant{padding:11px;gap:9px}
+.right{padding:20px}
+.reply .gridFood{grid-template-columns:1fr 1fr}
+.profile{padding-top:10px}
+}
+
+@media(max-width:365px){.gridFood,.reply .gridFood{grid-template-columns:1fr}
+.dish .photo{aspect-ratio:1.5}
+header .diet svg{display:none}
+}
+

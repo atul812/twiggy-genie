@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic>=2
+pydantic-settings
+sqlalchemy>=2,<2.1
+alembic
+asyncpg
+aiosqlite
+httpx
+google-genai
+mcp>=1.18,<2
+argon2-cffi
+pytest
+pytest-asyncio

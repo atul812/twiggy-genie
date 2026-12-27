@@ -1,0 +1,1668 @@
+{
+  "summary": {
+    "cases": 40,
+    "passed": 36,
+    "success_rate": 0.9,
+    "violation_count": 0,
+    "violation_rate": 0.0,
+    "mean_calls": 3.05,
+    "mean_ms": 83.625,
+    "p95_ms": 123,
+    "input": 0,
+    "output": 0,
+    "estimated_usd": null
+  },
+  "rows": [
+    {
+      "id": 1,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 128,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2114",
+            "D1815",
+            "D0457",
+            "D0601",
+            "D2421"
+          ]
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "preview_order",
+          "ms": 19,
+          "ok": true,
+          "result": "Review and confirm this order",
+          "ids": []
+        }
+      ],
+      "answer": "Confirm ₹272 to City centre, Bengaluru? Reply yes or no.",
+      "cart_total": 272,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 2,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 123,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2134",
+            "D1535",
+            "D1547",
+            "D2137",
+            "D2728"
+          ]
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 21,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "preview_order",
+          "ms": 24,
+          "ok": true,
+          "result": "Review and confirm this order",
+          "ids": []
+        }
+      ],
+      "answer": "Confirm ₹483 to City centre, Mumbai? Reply yes or no.",
+      "cart_total": 483,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 3,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 80,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0291",
+            "D0430",
+            "D0446",
+            "D0744",
+            "D0893"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 4,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 36,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which cuisine are you in the mood for?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 5,
+      "mode": "rules",
+      "passed": false,
+      "failures": [
+        "Second confirmation not exercised within supplied budget"
+      ],
+      "violations": [],
+      "ms": 77,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        }
+      ],
+      "answer": "No match within ₹400 for 10 serving(s). Would you like to change your budget in Preferences?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 6,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 92,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 21,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 27,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 24,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0011",
+            "D0769",
+            "D0921",
+            "D1054",
+            "D1060"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 7,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 106,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 28,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 40,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0011",
+            "D1060",
+            "D1066",
+            "D2106",
+            "D2718"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 8,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 101,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2899",
+            "D0478",
+            "D0479",
+            "D1678",
+            "D1095"
+          ]
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "preview_order",
+          "ms": 20,
+          "ok": true,
+          "result": "Review and confirm this order",
+          "ids": []
+        }
+      ],
+      "answer": "Confirm ₹572 to City centre, Mumbai? Reply yes or no.",
+      "cart_total": 572,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 9,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 77,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D1407",
+            "D1412",
+            "D0210",
+            "D1424",
+            "D0805"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 10,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 97,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0239",
+            "D2329",
+            "D2497",
+            "D0240",
+            "D0241"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 11,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 35,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which dish should I change?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 12,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 83,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 25,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0430",
+            "D0446",
+            "D0744",
+            "D0893",
+            "D1338"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 13,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 82,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 22,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0169",
+            "D0757",
+            "D0167",
+            "D1966"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 14,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 79,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D1084",
+            "D1229",
+            "D1676",
+            "D1696",
+            "D2287"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 15,
+      "mode": "rules",
+      "passed": false,
+      "failures": [
+        "No confirmation preview"
+      ],
+      "violations": [],
+      "ms": 87,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 21,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 25,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0053",
+            "D0065",
+            "D0218",
+            "D0224",
+            "D0522"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 16,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 81,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2329",
+            "D2039",
+            "D2647",
+            "D0229",
+            "D0238"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 17,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 100,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0701",
+            "D0723",
+            "D1307",
+            "D2205",
+            "D2505"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 18,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 36,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which dish should I change?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 19,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 79,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0011",
+            "D0769",
+            "D1054",
+            "D1060",
+            "D1066"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 20,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 99,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D1228",
+            "D1226",
+            "D0197",
+            "D1238",
+            "D1241"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 21,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 82,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D1267",
+            "D1275",
+            "D1703",
+            "D0505",
+            "D0675"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 22,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 101,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0694",
+            "D0680",
+            "D0695",
+            "D1898",
+            "D0091"
+          ]
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "preview_order",
+          "ms": 20,
+          "ok": true,
+          "result": "Review and confirm this order",
+          "ids": []
+        }
+      ],
+      "answer": "Confirm ₹818 to City centre, Hyderabad? Reply yes or no.",
+      "cart_total": 818,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 23,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 78,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0723",
+            "D2205",
+            "D1769",
+            "D0404",
+            "D0573"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 24,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 107,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 24,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0446",
+            "D0744",
+            "D1338",
+            "D2238",
+            "D0589"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 25,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 37,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which dish should I change?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 26,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 82,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0794",
+            "D1084",
+            "D1229",
+            "D1386",
+            "D1676"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 27,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 96,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2760",
+            "D2766",
+            "D2161"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 28,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 81,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D2329",
+            "D2497",
+            "D0690",
+            "D2039",
+            "D2498"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 29,
+      "mode": "rules",
+      "passed": false,
+      "failures": [
+        "No confirmation preview"
+      ],
+      "violations": [],
+      "ms": 84,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 24,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0252",
+            "D0416",
+            "D0701",
+            "D0723",
+            "D0869"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 30,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 81,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0744",
+            "D1338",
+            "D2238",
+            "D0733",
+            "D2234"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 31,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 98,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0011",
+            "D0769",
+            "D1054",
+            "D1060",
+            "D1066"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 32,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 35,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which dish should I change?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 33,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 78,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0053",
+            "D0218",
+            "D0224",
+            "D0522",
+            "D1259"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 34,
+      "mode": "rules",
+      "passed": false,
+      "failures": [
+        "No matching result to assess"
+      ],
+      "violations": [],
+      "ms": 96,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        }
+      ],
+      "answer": "No match within ₹150 for 1 serving(s). Would you like to change your budget in Preferences?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 35,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 76,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0701",
+            "D0723",
+            "D1307",
+            "D1472",
+            "D2072"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 36,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 95,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0893",
+            "D0277",
+            "D0895",
+            "D2697",
+            "D1485"
+          ]
+        },
+        {
+          "name": "add_to_cart",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "preview_order",
+          "ms": 19,
+          "ok": true,
+          "result": "Review and confirm this order",
+          "ids": []
+        }
+      ],
+      "answer": "Confirm ₹456 to City centre, Chennai? Reply yes or no.",
+      "cart_total": 456,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 37,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 75,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 19,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0011",
+            "D0769",
+            "D2106",
+            "D0007",
+            "D0621"
+          ]
+        }
+      ],
+      "answer": "Here are some options that fit your preferences.",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 38,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 171,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "set_constraints",
+          "ms": 20,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 91,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 23,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D1084",
+            "D1229",
+            "D1676",
+            "D1696",
+            "D2134"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 39,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 36,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        }
+      ],
+      "answer": "Which dish should I change?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "id": 40,
+      "mode": "rules",
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "ms": 78,
+      "tools": [
+        {
+          "name": "view_cart",
+          "ms": 18,
+          "ok": true,
+          "result": "Cart checked",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 21,
+          "ok": true,
+          "result": "No matches within your preferences",
+          "ids": []
+        },
+        {
+          "name": "search_dishes",
+          "ms": 22,
+          "ok": true,
+          "result": "Matching menu",
+          "ids": [
+            "D0231",
+            "D0239",
+            "D0382",
+            "D0398",
+            "D0694"
+          ]
+        }
+      ],
+      "answer": "No exact match within your preferences. Would one of these alternatives work?",
+      "cart_total": 0,
+      "orders": 0,
+      "input": 0,
+      "output": 0
+    }
+  ]
+}
