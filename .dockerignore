@@ -13,6 +13,8 @@ generated_images
 *.log
 !backend/
 !backend/**
+!scripts/
+!scripts/**
 backend/**/__pycache__
 backend/tests
 !data/
