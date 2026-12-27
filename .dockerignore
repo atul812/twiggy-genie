@@ -3,6 +3,14 @@
 !frontend/**
 frontend/node_modules
 frontend/dist
+node_modules
+.venv
+.git
+.pytest_cache
+evals
+generated_images
+*.db
+*.log
 !backend/
 !backend/**
 backend/**/__pycache__

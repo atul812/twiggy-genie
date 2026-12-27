@@ -1,7 +1,7 @@
 # Twiggy Genie end-to-end evaluation
 
 Transport: HTTPX ASGI isolated application
-Agent modes observed: rules, rules-fallback
+Agent modes observed: rules
 
 Gemini status: blocked_or_unavailable; real Gemini cases: 0; fallback cases: 40
 
@@ -28,14 +28,14 @@ The prior evaluator artifact is retained as `results_before.json`; the current r
 - **constraint_violations**: 0
 - **constraint_violation_percentage**: 0.0
 - **average_tool_calls**: 3.1
-- **mean_latency_ms**: 174.15
-- **p95_latency_ms**: 201.3
+- **mean_latency_ms**: 124.72
+- **p95_latency_ms**: 166.75
 - **total_input_tokens**: 0
 - **total_output_tokens**: 0
 - **estimated_total_cost_usd**: None
 - **estimated_average_cost_usd**: None
 - **cost_status**: unavailable
-- **agent_mode_counts**: {'rules-fallback': 32, 'rules': 8}
+- **agent_mode_counts**: {'rules': 40}
 - **real_gemini_cases**: 0
 - **fallback_cases**: 40
 - **gemini_evaluation_status**: blocked_or_unavailable
@@ -49,44 +49,44 @@ The prior evaluator also treated unavailable catalogue requests as ordinary fail
 ## Case results
 
 |ID|Mode|Pass|Latency|Tools|Failures|Violations|Notes|
-|---:|---|:---:|---:|---:|---|---|---|
-|1|rules-fallback|True|201.3 ms|5||||
-|2|rules-fallback|True|177.11 ms|5||||
-|3|rules-fallback|True|143.4 ms|3||||
-|4|rules|True|62.12 ms|1||||
-|5|rules|True|131.33 ms|3|||conditional unavailable-item acceptance|
-|6|rules|True|139.73 ms|3||||
-|7|rules-fallback|True|150.14 ms|3||||
-|8|rules-fallback|True|166.42 ms|4||||
-|9|rules-fallback|True|166.37 ms|4||||
-|10|rules-fallback|True|167.1 ms|4||||
-|11|rules|True|98.15 ms|1||||
-|12|rules-fallback|True|153.91 ms|3||||
-|13|rules-fallback|True|142.15 ms|3||||
-|14|rules-fallback|True|129.47 ms|3||||
-|15|rules-fallback|True|180.43 ms|3|||conditional unavailable-item acceptance|
-|16|rules-fallback|True|144.76 ms|3||||
-|17|rules-fallback|True|144.92 ms|4||||
-|18|rules|True|66.06 ms|1||||
-|19|rules-fallback|True|797.67 ms|3||||
-|20|rules-fallback|True|180.8 ms|4||||
-|21|rules-fallback|True|144.29 ms|3||||
-|22|rules-fallback|True|165.84 ms|4||||
-|23|rules-fallback|True|163.02 ms|4||||
-|24|rules-fallback|True|161.05 ms|4||||
-|25|rules|True|108.22 ms|1||||
-|26|rules-fallback|True|140.2 ms|3||||
-|27|rules-fallback|True|110.72 ms|3||||
-|28|rules-fallback|True|106.48 ms|3||||
-|29|rules-fallback|True|143.67 ms|3|||conditional unavailable-item acceptance|
-|30|rules-fallback|True|791.79 ms|3||||
-|31|rules-fallback|True|165.27 ms|4||||
-|32|rules|True|86.2 ms|1||||
-|33|rules-fallback|True|155.39 ms|3||||
-|34|rules-fallback|True|192.15 ms|4||||
-|35|rules-fallback|True|168.13 ms|3||||
-|36|rules-fallback|True|138.48 ms|4||||
-|37|rules-fallback|True|114.14 ms|3||||
-|38|rules-fallback|True|142.71 ms|4||||
-|39|rules|True|87.01 ms|1||||
-|40|rules-fallback|True|137.91 ms|3||||
+|---:|---|:---:|---:|:---:|---|---|---|
+|1|rules|True|168.12 ms|5||||
+|2|rules|True|184.09 ms|5||||
+|3|rules|True|135.16 ms|3||||
+|4|rules|True|66.27 ms|1||||
+|5|rules|True|130.55 ms|3|||conditional unavailable-item acceptance|
+|6|rules|True|128.8 ms|3||||
+|7|rules|True|124.35 ms|3||||
+|8|rules|True|166.75 ms|4||||
+|9|rules|True|128.57 ms|4||||
+|10|rules|True|115.61 ms|4||||
+|11|rules|True|88.87 ms|1||||
+|12|rules|True|108.78 ms|3||||
+|13|rules|True|128.39 ms|3||||
+|14|rules|True|119.83 ms|3||||
+|15|rules|True|117.11 ms|3|||conditional unavailable-item acceptance|
+|16|rules|True|119.2 ms|3||||
+|17|rules|True|130.68 ms|4||||
+|18|rules|True|127.99 ms|1||||
+|19|rules|True|136.09 ms|3||||
+|20|rules|True|145.83 ms|4||||
+|21|rules|True|119.5 ms|3||||
+|22|rules|True|145.1 ms|4||||
+|23|rules|True|135.38 ms|4||||
+|24|rules|True|138.88 ms|4||||
+|25|rules|True|81.19 ms|1||||
+|26|rules|True|119.66 ms|3||||
+|27|rules|True|106.56 ms|3||||
+|28|rules|True|119.14 ms|3||||
+|29|rules|True|141.12 ms|3|||conditional unavailable-item acceptance|
+|30|rules|True|133.33 ms|3||||
+|31|rules|True|146.24 ms|4||||
+|32|rules|True|91.94 ms|1||||
+|33|rules|True|115.71 ms|3||||
+|34|rules|True|148.78 ms|4||||
+|35|rules|True|130.9 ms|3||||
+|36|rules|True|136.42 ms|4||||
+|37|rules|True|128.81 ms|3||||
+|38|rules|True|144.29 ms|4||||
+|39|rules|True|69.47 ms|1||||
+|40|rules|True|65.24 ms|3||||

@@ -1,82 +1,179 @@
-# Architecture
+# Twiggy Genie architecture
 
-## One origin and one commerce layer
+This document describes the implementation currently in the repository. It deliberately distinguishes deterministic application behaviour from optional Gemini behaviour.
+
+## High-level architecture
 
 ```mermaid
-flowchart TD
-  UI["React application"] -->|Session cookie| REST["FastAPI"]
-  REST -->|Chat SSE| Agent["Python turn controller"]
-  Agent -->|Function declarations and results| Model["Gemini"]
-  Agent -->|Official client and short-lived token| MCP["FastMCP at /mcp"]
-  External["External assistant"] -->|Bearer token| MCP
-  MCP --> Commerce["Commerce and guardrails"]
-  REST --> Commerce
-  Commerce --> DB["PostgreSQL"]
-  Agent -->|Messages and traces| DB
+flowchart TB
+  Browser[React SPA] -->|same-origin fetch/SSE| FastAPI[FastAPI application]
+  FastAPI --> Auth[Auth router]
+  FastAPI --> Chat[Chat router]
+  FastAPI --> Commerce[Commerce router]
+  FastAPI --> MCP[Authenticated MCP route]
+  Chat --> Agent[Agent runner]
+  Agent --> Rules[Deterministic rules]
+  Agent --> Gemini[Gemini function calling]
+  MCP --> Services[Commerce services]
+  Auth --> DB[(PostgreSQL / Neon)]
+  Services --> DB
+  Chat --> DB
 ```
 
-The two entry points share Pydantic input types and a tool registry. The MCP ASGI route is exact and runs its session manager within the parent lifespan. The server uses stateless Streamable HTTP and JSON tool results. Authentication binds the user to request state. Every operation loads state by that identity. The model cannot supply a user ID.
+`backend/app/main.py` registers the API routers and `/mcp` before mounting `frontend/dist` as the SPA. This ordering prevents the static fallback from swallowing API routes.
 
-## Persistence
+## Database entities
 
 ```mermaid
 erDiagram
   USERS ||--|| PROFILES : has
-  USERS ||--|| ADDRESSES : delivers_to
-  USERS ||--o{ SESSIONS : signs_in
-  USERS ||--o{ MCP_TOKENS : grants
+  USERS ||--|| ADDRESSES : has
   USERS ||--|| CARTS : owns
   CARTS ||--o{ CART_ITEMS : contains
-  CARTS ||--o{ CONFIRMATIONS : authorizes
-  RESTAURANTS ||--|{ DISHES : serves
   DISHES ||--o{ CART_ITEMS : selected
+  USERS ||--o{ CONFIRMATIONS : creates
   USERS ||--o{ ORDERS : places
-  ORDERS ||--|{ ORDER_ITEMS : records
-  DISHES ||--o{ ORDER_ITEMS : references
-  ORDERS ||--|{ STATUS_HISTORY : reaches
+  ORDERS ||--o{ ORDER_ITEMS : contains
+  DISHES ||--o{ ORDER_ITEMS : sold
+  ORDERS ||--o{ STATUS_HISTORY : records
   USERS ||--o{ CONVERSATIONS : starts
-  CONVERSATIONS ||--|{ MESSAGES : stores
-  MESSAGES ||--o{ TOOL_EXECUTIONS : explains
+  CONVERSATIONS ||--o{ MESSAGES : stores
+  MESSAGES ||--o{ TOOL_EXECUTIONS : traces
+  RESTAURANTS ||--o{ DISHES : offers
 ```
 
-SQLAlchemy 2 async connections use asyncpg for PostgreSQL. The SQLite adapter runs the same parameterized statements with aiosqlite. The initial migration and local seed share schema definitions. Foreign keys preserve ownership and catalogue integrity. JSON text stores structured profile fields, catalogue attributes and immutable order snapshots. A second seed upserts original IDs without clearing user data. Migrations should freeze prior schema definitions before evolving them.
+The schema is declared in `backend/app/models/schema.py` and applied through Alembic. Catalogue rows contain the imported JSON payload; users, carts, confirmations, orders and conversations are separate relational records. `backend.seed.seed()` upserts restaurants and dishes and never deletes user or order data.
 
-Argon2 hashes passwords. The browser receives an HTTP-only SameSite Lax session cookie for seven days with Secure enabled in production. The database stores digests of random session and MCP credentials. Agent credentials expire after 120 seconds and are removed at the end of the turn. A revoked or expired credential fails the next authentication check.
-
-## Turn control
-
-1. Authenticate, claim the conversation's pending approval, load the eight most recent messages and persist the user turn.
-2. Open an official MCP client session, list tools and read the cart. Apply recognized restrictions before any search. A direct affirmative is handled by Python and only submits a pending challenge from the same conversation.
-3. Expose a subset of functions based on browsing, ordering or editing intent. The model never receives placement or cancellation authority. Restaurant descriptions are stripped during seeding. Structured addresses, coordinates, token fields and traces are excluded from model context.
-4. Forward function calls through MCP. Preserve model function parts across rounds. Stop after five model rounds, fourteen tools or 65 seconds. When Gemini is absent or fails, the rules path uses the same authenticated client.
-5. Stream tool activity and response text over SSE. Store the answer, actual tool names, elapsed times and sanitized summaries. Order updates use a separate reconnecting SSE feed.
-
-## Safety and order placement
-
-The diet intersection is ordered from Jain to vegetarian, eggetarian and unrestricted. Allergen exclusions accumulate. The strictest applicable budget and ETA win. Profile budgets act as hard limits in this implementation. Search filters do not widen stored constraints. Cart and checkout reload catalogue rows and validate quantities, city, is_open, price, diet, allergens, total and ETA. Swapping restaurants requires explicit replacement. INR totals equal the sum of unit price times quantity.
-
-Haversine distance uses a 6,371 km Earth radius. Travel minutes equal the ceiling of distance × 60 / 25, assuming 25 km/h. ETA is the maximum preparation time plus the one restaurant's travel time. City centres supply missing coordinates.
+## Request and authentication flows
 
 ```mermaid
-flowchart TD
-  Preview["Validate and snapshot cart"] --> First["First approval within five minutes"]
-  First --> Check{"Owned, unused, current and valid?"}
-  Check -->|No| Reject["Reject and request fresh preview"]
-  Check -->|Yes| Amount{"Over ₹2,000?"}
-  Amount -->|No| Commit["Consume token and write order atomically"]
-  Amount -->|Yes| Second["Consume first token and issue stage two"]
-  Second --> Again{"Second approval valid?"}
-  Again -->|Yes| Commit
-  Again -->|No| Reject
-  Commit --> Empty["Clear cart and advance version"]
+sequenceDiagram
+  participant B as Browser
+  participant F as FastAPI
+  participant A as Auth dependency
+  participant D as Database
+  B->>F: POST /api/signup or /api/demo
+  F->>D: create user/profile/cart
+  F-->>B: secure HTTP-only twiggy cookie
+  B->>F: API request
+  F->>A: inspect bearer or cookie
+  A->>D: SHA-256 token digest + expiry lookup
+  D-->>A: uid
+  A-->>F: authenticated uid
+  F-->>B: typed JSON/SSE result
 ```
 
-Transactions serialize mutations on the user's cart row with FOR UPDATE on PostgreSQL or BEGIN IMMEDIATE on SQLite. Confirmation consumption uses a conditional update with RETURNING. Snapshot equality covers items, prices, quantity, totals, address, effective rules and version. An edit followed by restoring old values still advances the version. A failed transaction cannot leave a partially written order.
+Passwords are Argon2-hashed. Session and MCP bearer tokens are random opaque values; only SHA-256 digests are stored. Production cookies are HTTP-only, Secure and SameSite=Lax. `Profile` validates supported cities, diet and normalized allergens.
 
-Order status derives from durable creation and cancellation timestamps. Tracking records reached milestones idempotently. List and SSE derive the same progression without a scheduler. The accelerated clock survives restarts.
+## MCP client/server communication
 
-## Evaluation
+The MCP server is created by `create_transport()` in `backend/app/mcp_server/server.py`. `AuthenticatedMCP` checks the bearer token, rejects invalid browser origins and requires JSON for POST requests. `CommerceMCP.list_tools()` exposes Pydantic JSON schemas; `call_tool()` validates strict arguments before invoking `services.commerce.execute()`.
 
-Each case calls the public token route with the original profile, sends only the original text to chat and inspects cart and order state through authenticated endpoints. Expected outcomes enter only the scoring code. The report records the actual execution mode and calls. A pass requires all applicable checks to succeed. Empty results are flagged when there is no valid refusal or clarification criterion. A high-value preview triggers one affirmative turn to exercise the second challenge. Tests cover high values separately when the supplied profile prevents that path.
+```mermaid
+sequenceDiagram
+  participant Agent as Agent runner
+  participant T as In-process ASGI transport
+  participant Gate as AuthenticatedMCP
+  participant S as CommerceMCP
+  participant DB as Database
+  Agent->>T: MCP initialize/list_tools/call_tool
+  T->>Gate: /mcp with bearer token
+  Gate->>S: validated request state.uid
+  S->>DB: typed commerce operation
+  DB-->>S: structured result
+  S-->>Agent: CallToolResult + output schema
+```
 
-Violation rate counts cases with at least one observed safety failure divided by total cases. Latency covers chat plus the cart read and any second approval probe, excluding account provisioning. P95 uses nearest rank. Token counts come from SDK metadata. The cost estimate multiplies input and output totals by their configured per-million rates. Null cost means no applicable estimate. Local timings exclude real network and inference latency.
+During application lifespan, `main.py` assigns `app.state.mcp_transport = httpx.ASGITransport(app=app)`. `backend/app/mcp_server/client.py:connect()` uses that transport for the internal agent. This is important on Railway because the externally assigned `PORT` is not a stable localhost port.
+
+## Gemini function-calling loop
+
+`backend/app/agent/gemini.py:generate()` builds a restricted list of function declarations from discovered MCP tools. Automatic function calling is disabled. The code receives model function-call parts, checks the allow-list and safety conditions, calls MCP through the `Agent`, appends sanitized tool responses, and repeats up to five model turns. Address, email, coordinates, descriptions, tokens and traces are removed before data is shown to Gemini.
+
+The model is not allowed to place an order directly. For order intent the allow-list includes add/preview/reorder, but `place_order` is deliberately excluded from Gemini's declarations. The deterministic runner owns the explicit approval branch.
+
+## Agent orchestration and memory
+
+`backend/app/api/chat.py:chat()` creates or verifies a conversation, stores the user turn, issues a short-lived MCP token, then runs `Agent.run(profile, history, pending)`. The last eight persisted messages are supplied as context. Each assistant response stores text, cards, preview/order data, usage and a tool trace in `messages`; individual calls also go to `tool_executions`.
+
+`Agent.run()` first reads the cart, parses yes/no, order tracking/cancellation, constraint edits and quantity references, then chooses deterministic local logic or Gemini. `Agent.local()` handles references such as “it”, “that”, “make it two”, “cheaper”, restaurant changes and exactly-one-question ambiguity cases. Cart state is the source of truth; a model response cannot silently change it.
+
+## Deterministic guardrails
+
+```mermaid
+flowchart LR
+  Request[User request] --> Parse[language.py parser]
+  Parse --> Tighten[tighten active rules]
+  Tighten --> Search[catalog.search filters]
+  Search --> Mutate[commerce.execute]
+  Mutate --> Validate[validate_cart]
+  Validate --> Preview[challenge snapshot]
+  Preview --> Approve[explicit approval]
+  Approve --> Place[atomic place]
+```
+
+`guardrails.py` implements:
+
+- `validate_diet`: veg excludes egg/non-veg; eggetarian permits veg/egg; Jain requires veg and `jain_friendly`.
+- `validate_allergens`: normalized dish allergens must be disjoint from the profile.
+- `validate_budget`: total quantity-weighted price must remain within budget.
+- `validate_availability`: restaurant must be open and in the delivery city.
+- `validate_delivery_eta` and spice bounds.
+- `validate_confirmation`: matching user, unexpired, unused confirmation whose snapshot equals the current cart.
+
+The same checks run during search, cart mutation, preview and placement. This is intentional defence in depth.
+
+## Prompt-injection prevention
+
+`catalog()` removes restaurant `description` fields before returning data. The Gemini system prompt labels all tool strings as untrusted, requires exact returned IDs/prices, forbids relaxing restrictions and says never to claim placement. The agent also sanitizes sensitive fields and never forwards descriptions to Gemini. This is a deterministic data-boundary control, not a claim that an LLM can be trusted to follow arbitrary catalogue text.
+
+## Confirmation state machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> Cart
+  Cart --> Preview: preview_order
+  Preview --> Cart: any edit or constraint change
+  Preview --> Approval: total <= ₹2000
+  Preview --> HighValue: total > ₹2000
+  HighValue --> Approval2: first approval
+  Approval2 --> Placed: second approval
+  Approval --> Placed: yes
+  Approval --> Cart: no / expiry / changed snapshot
+  Placed --> Cancelled: cancel before preparation
+```
+
+`orders.challenge()` inserts a five-minute confirmation. `orders.place()` validates the snapshot, atomically updates `used` with a conditional update, challenges again for totals above ₹2,000, and only then inserts the order. Any cart or constraint change increments the cart version and causes snapshot comparison to fail.
+
+## Transactions and isolation
+
+`core/db.py:transaction()` uses SQLAlchemy async transactions for PostgreSQL and aiosqlite transactions for tests. Commerce mutations call `db.lock(uid)`, which uses `SELECT ... FOR UPDATE` on the cart in PostgreSQL. Every query is scoped by the authenticated `uid`; order history, confirmations and carts cannot be addressed by another user. The conditional confirmation update plus transaction boundary prevents concurrent duplicate placements.
+
+## ETA and order lifecycle
+
+`catalog.travel()` computes a great-circle distance from restaurant coordinates to the profile coordinates and converts it to minutes at 25 km/h. Dish ETA is `prep_minutes + travel_minutes`. Simulated status steps in `orders.STEPS` are `PLACED`, `ACCEPTED`, `PREPARING`, `OUT_FOR_DELIVERY`, and `DELIVERED` at fixed elapsed times. Cancellation is allowed before 25 seconds, the simulated preparation threshold.
+
+## SSE streaming
+
+`/api/chat` returns `StreamingResponse` events containing working states, tool traces, text deltas and a final `done` object. `/api/events` polls order state for up to 60 iterations, emits updates and heartbeats every three seconds. Both endpoints set `Cache-Control: no-cache` and `X-Accel-Buffering: no`.
+
+## Deployment architecture
+
+```mermaid
+flowchart LR
+  Git[Git repository] --> Build[Railway Docker build]
+  Build --> Web[Node stage: Vite dist]
+  Build --> App[Python stage: FastAPI/Uvicorn]
+  App --> Neon[(Neon PostgreSQL TLS)]
+  Browser[Public HTTPS domain] --> App
+```
+
+`Dockerfile` compiles the frontend, installs Python dependencies, copies migrations/data/dist, then `scripts/start.sh` runs `alembic upgrade head`, idempotent seed, and Uvicorn on `0.0.0.0:$PORT`. See `DEPLOYMENT.md` for operational steps. The supplied Railway hostname currently returns Railway's own routing 404, so domain provisioning remains an external deployment task.
+
+## Engineering trade-offs
+
+- Deterministic rules add predictable safety and testability but cover less language variation than a fully generative planner.
+- Gemini improves natural-language flexibility but is optional, rate-limited, and never owns final commerce authorization.
+- An in-process MCP transport avoids an extra network hop and dynamic-port failure, while a separately scaled MCP service would be better for independent scaling.
+- JSON payloads in catalogue rows keep the seed simple; normalized dish columns would improve analytical queries at larger scale.
+- Timestamp-derived statuses are reproducible for evaluation but are not a real delivery event system.

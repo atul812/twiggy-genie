@@ -3,6 +3,7 @@ import json
 import httpx
 
 from backend.app.main import app
+from backend.app.core.config import settings
 from backend.seed import dataset
 from evals.run_evals import send
 from backend.app.agent.language import action, limits, quantity_value
@@ -12,6 +13,20 @@ async def account(client, **profile):
     response = await client.post("/api/eval/token", json=profile)
     token = response.json()["token"]
     return {"Authorization": "Bearer " + token}
+
+
+async def test_production_lifespan_wires_in_process_mcp_transport(client):
+    headers = await account(client, city="Bengaluru", diet="veg", budget=500)
+    previous_url = settings.mcp_server_url
+    settings.mcp_server_url = "https://incorrect.example/not-mcp"
+    async with app.router.lifespan_context(app):
+        try:
+            assert getattr(app.state, "mcp_transport", None) is not None
+            reply, _ = await send(client, headers, "Find vegetarian dosa under 500")
+            assert reply["mode"] != "error"
+            assert reply["cards"]
+        finally:
+            settings.mcp_server_url = previous_url
 
 
 async def test_multi_turn_references_and_fresh_previews(client, monkeypatch):

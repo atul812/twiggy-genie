@@ -13,6 +13,8 @@ RUN python -m pip install --no-cache-dir -r backend/requirements.txt && useradd 
 COPY backend/ backend/
 COPY data/ data/
 COPY alembic.ini ./
+COPY scripts/start.sh scripts/start.sh
 COPY --from=web /web/dist frontend/dist
+RUN chmod +x scripts/start.sh
 USER twiggy
-CMD ["sh","-ec","test -n \"$DATABASE_URL\" && python -m alembic upgrade head && python -m backend.seed && exec python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["./scripts/start.sh"]

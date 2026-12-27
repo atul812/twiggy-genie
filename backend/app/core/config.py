@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     gemini_model: str = ""
     environment: str = "development"
     mcp_server_url: str = ""
+    public_base_url: str = ""
     port: int = 8000
     input_usd_per_million: float | None = None
     output_usd_per_million: float | None = None
